@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rifky Nurfaishal | Full-Stack Developer & Infrastructure Engineer</title>
+    <meta name="description" content="Portfolio of Rifky Nurfaishal, Full-Stack Developer & Infrastructure Engineer. Building web interfaces and SaaS bot rental systems for WhatsApp & Telegram, backed by hands-on Linux VPS server management." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Rifky Nurfaishal" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" />
+
+    <!-- Tailwind CSS v4 (Zero-Build CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-bg: #0a0a0c;
+        --color-surface: #131317;
+        --color-surface-2: #1a1a20;
+        --color-line: #26262e;
+        --color-text: #f2f2f0;
+        --color-muted: #9a9aa4;
+        --color-accent: #8b7cf6;
+        --color-accent-2: #5ee6d0;
+        --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+        --font-sans: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      html {
+        background-color: var(--color-bg);
+      }
+      body {
+        @apply bg-[var(--color-bg)] text-[var(--color-text)] font-[family-name:var(--font-sans)] antialiased;
+      }
+
+      .font-display {
+        font-family: var(--font-display);
+      }
+
+      /* Liquid glass: translucent, blurred, saturated, with a soft inner sheen (see .card::before / .glass::before in style.css) */
+      .glass {
+        @apply bg-white/[0.04] backdrop-blur-2xl backdrop-saturate-150 border-b border-white/10;
+      }
+
+      .btn-primary {
+        @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[var(--color-bg)] bg-[var(--color-text)] transition-colors duration-300 hover:bg-[var(--color-accent-2)];
+      }
+
+      .btn-secondary {
+        @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[var(--color-text)] border border-white/15 bg-white/[0.04] backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:border-[var(--color-accent)]/60 hover:text-[var(--color-accent)];
+      }
+
+      .chip {
+        @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-md px-4 py-1.5 text-xs font-medium text-[var(--color-muted)];
+      }
+
+      /* Squared-off variant for tech badges (project cards) — same glass, less rounded, per feedback */
+      .tag {
+        @apply inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.05] backdrop-blur-md px-2.5 py-1 text-xs font-medium text-[var(--color-muted)];
+      }
+
+      /* Bento skill tags: icon + label, minimal rounding, no pill */
+      .skill-tag {
+        @apply inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[var(--color-muted)];
+      }
+
+      /* Marquee items: transparent, no border/background, icon-first, sized up */
+      .tech-chip {
+        @apply inline-flex shrink-0 flex-col items-center gap-2 px-7;
+      }
+
+      .tech-chip-icon {
+        @apply text-5xl leading-none;
+      }
+
+      .tech-chip-label {
+        @apply text-xs font-medium text-[var(--color-muted)];
+      }
+
+      .marquee-arrow {
+        @apply absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-[var(--color-text)] backdrop-blur-md transition-opacity duration-300 hover:bg-white/20 hover:text-[var(--color-accent-2)];
+      }
+
+      /* Small uppercase section kicker — replaces the old pill "eyebrow" chips, more presence without a border/box */
+      .kicker {
+        @apply mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-2)];
+      }
+
+      .card {
+        @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-2xl backdrop-saturate-150;
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+          0 8px 40px -16px rgba(0, 0, 0, 0.6);
+      }
+
+      .accent-text {
+        background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-link {
+        @apply relative text-sm text-[var(--color-muted)] transition-colors duration-300 hover:text-[var(--color-text)];
+      }
+
+      .social-btn {
+        @apply flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-md text-xl text-[var(--color-muted)] transition-colors duration-300 hover:border-white/20 hover:bg-white/10 hover:text-[var(--color-text)];
+      }
+    </style>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="overflow-x-hidden selection:bg-[var(--color-accent)]/30 selection:text-[var(--color-text)]">
+    <!-- Skip link -->
+    <a href="#main" data-i18n-id="Lompat ke konten" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-text)] focus:text-[var(--color-bg)] focus:px-4 focus:py-2">Skip to content</a>
+
+    <!-- Grain / glow backdrop (static, cheap) -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/4 h-[32rem] w-[32rem] rounded-full bg-[var(--color-accent)]/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[28rem] w-[28rem] rounded-full bg-[var(--color-accent-2)]/10 blur-[120px]"></div>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header id="nav" data-nav class="glass fixed inset-x-0 top-0 z-50 rounded-b-3xl opacity-0 md:rounded-none">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#hero" class="font-display text-xl font-bold tracking-tight">Rifky<span class="accent-text">.</span></a>
+
+        <ul class="hidden items-center gap-8 md:flex">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" class="md:hidden text-2xl text-[var(--color-text)]">
+          <i class="ph ph-list"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+        <ul class="card flex flex-col gap-1 p-3">
+          <li><a href="#about" class="nav-link block rounded-xl px-4 py-3 transition-colors duration-300 hover:bg-white/5">About</a></li>
+          <li><a href="#skills" class="nav-link block rounded-xl px-4 py-3 transition-colors duration-300 hover:bg-white/5">Skills</a></li>
+          <li><a href="#projects" class="nav-link block rounded-xl px-4 py-3 transition-colors duration-300 hover:bg-white/5">Projects</a></li>
+          <li><a href="#contact" class="nav-link block rounded-xl px-4 py-3 transition-colors duration-300 hover:bg-white/5">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="relative z-10">
+      <!-- ============ HERO ============ -->
+      <section id="hero" class="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 pt-32 pb-20">
+        <h1 class="font-display text-[13vw] leading-[0.95] font-semibold tracking-tight sm:text-[9vw] lg:text-[6.2vw]">
+          <span class="hero-line block overflow-hidden"><span class="hero-line-inner block">Full-Stack Developer</span></span>
+          <span class="hero-line block overflow-hidden"
+            ><span class="hero-line-inner block">&amp; <span class="accent-text">Infrastructure</span></span></span
+          >
+          <span class="hero-line block overflow-hidden"><span class="hero-line-inner block">Engineer.</span></span>
+        </h1>
+
+        <p
+          data-hero-fade
+          class="mt-8 max-w-xl text-base text-[var(--color-muted)] sm:text-lg opacity-0"
+          data-i18n-id="Saya <span class='text-[var(--color-text)]'>Rifky Nurfaishal</span>, mahasiswa Information Technology di President University. Saya mengerjakan web development secara end-to-end, mulai dari membangun antarmuka <span class='text-[var(--color-text)]'>web & landing page</span>, hingga merancang dan mengoperasikan <span class='text-[var(--color-text)]'>sistem SaaS bot rental WhatsApp & Telegram</span> di server produksi (VPS Linux/Ubuntu).">
+          I'm <span class="text-[var(--color-text)]">Rifky Nurfaishal</span>, an Information Technology student at President University. I work on web development end-to-end, from building <span class="text-[var(--color-text)]">web interfaces &amp; landing pages</span>, to designing and operating
+          <span class="text-[var(--color-text)]">SaaS bot rental systems for WhatsApp &amp; Telegram</span> on production servers (VPS Linux/Ubuntu).
+        </p>
+
+        <div data-hero-fade class="mt-10 flex flex-wrap items-center gap-4 opacity-0">
+          <a href="#projects" class="btn-primary" data-magnetic>
+            <span data-i18n-id="Lihat Karya Saya">View My Work</span>
+            <i class="ph-bold ph-arrow-down-right"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/1WvWkdK8F_7-t1sf9TN8bot8w95vCvcj3/view?usp=sharing" target="_blank" rel="noopener" class="btn-secondary" data-magnetic>
+            <span data-i18n-id="Unduh CV">Download CV</span>
+            <i class="ph-bold ph-download-simple"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT & SKILLS ============ -->
+      <section id="about" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-28">
+        <div data-reveal class="mb-16 max-w-2xl opacity-0">
+          <p class="kicker"><i class="ph-bold ph-user"></i> <span data-i18n-id="Tentang Saya">About Me</span></p>
+          <h2 class="font-display text-5xl font-semibold tracking-tight sm:text-6xl">
+            <span data-i18n-id="Dari lantai produksi ke <span class='accent-text'>production server.</span>">From factory floors to <span class="accent-text">production servers.</span></span>
+          </h2>
+          <p
+            class="mt-6 text-[var(--color-muted)] leading-relaxed"
+            data-i18n-id="Saya mahasiswa Information Technology di <span class='text-[var(--color-text)]'>President University</span> yang berfokus pada full-stack web development. Mulai dari membangun antarmuka menggunakan Tailwind CSS, hingga merancang dan menjaga stabilitas backend serta <span class='text-[var(--color-text)]'>sistem SaaS bot rental WhatsApp & Telegram</span> agar beroperasi optimal 24/7.">
+            I'm an Information Technology student at <span class="text-[var(--color-text)]">President University</span> focused on full-stack web development, from building interfaces with Tailwind CSS, to designing and keeping the backend and
+            <span class="text-[var(--color-text)]">SaaS bot rental systems for WhatsApp &amp; Telegram</span> running optimally 24/7.
+          </p>
+          <p
+            class="mt-4 text-[var(--color-muted)] leading-relaxed"
+            data-i18n-id="Cakupan teknis yang saya kerjakan meliputi integrasi payment gateway (seperti QRIS dan webhook dengan HMAC signature), hingga <span class='text-[var(--color-text)]'>konfigurasi dan pengoperasian VPS (Linux/Ubuntu)</span> di lingkungan produksi.">
+            The technical scope I work on includes payment gateway integration (such as QRIS and webhooks with HMAC signatures), all the way to
+            <span class="text-[var(--color-text)]">configuring and operating VPS servers (Linux/Ubuntu)</span> in production environments.
+          </p>
+          <p
+            class="mt-4 text-[var(--color-muted)] leading-relaxed"
+            data-i18n-id="Sebelum terjun ke dunia software, saya bekerja sebagai operator produksi di PT Denso Indonesia dan PT AKS Precision Ball. Pengalaman industri tersebut mengajarkan saya arti penting kerja sama tim, komunikasi yang efektif, dan kedisiplinan tingkat tinggi. Nilai-nilai inilah yang kini saya terapkan dalam membangun sistem yang andal dan terukur.">
+            Before moving into software, I worked as a production operator at PT Denso Indonesia and PT AKS Precision Ball. That industrial experience taught me the importance of teamwork, effective communication, and a high level of discipline, values I now apply to building reliable, measurable
+            systems.
+          </p>
+        </div>
+
+        <!-- Bento grid: balanced 2x2 so no card is left with dead space -->
+        <div id="skills" class="grid scroll-mt-24 grid-cols-1 gap-4 sm:grid-cols-2">
+          <div data-bento class="card flex flex-col justify-between p-8 opacity-0">
+            <div>
+              <i class="ph-bold ph-stack text-3xl text-[var(--color-accent-2)]"></i>
+              <h3 class="font-display mt-4 text-2xl font-semibold" data-i18n-id="Pengembangan Full-Stack">Full-Stack Development</h3>
+              <p class="mt-2 text-sm text-[var(--color-muted)]" data-i18n-id="Pengembangan web yang menyeluruh, dari antarmuka interaktif sampai REST API & database.">End-to-end web development, from interactive UI down to REST APIs &amp; databases.</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="skill-tag"><i class="devicon-html5-plain colored"></i>HTML5</span>
+              <span class="skill-tag"><i class="devicon-css3-plain colored"></i>CSS3</span>
+              <span class="skill-tag"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
+              <span class="skill-tag"><i class="devicon-tailwindcss-plain colored"></i>Tailwind CSS</span>
+              <span class="skill-tag"><i class="devicon-bootstrap-plain colored"></i>Bootstrap</span>
+              <span class="skill-tag"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+              <span class="skill-tag"><i class="devicon-express-original colored" style="filter: invert(1) brightness(1.8)"></i>Express</span>
+              <span class="skill-tag"><i class="devicon-php-plain colored"></i>PHP</span>
+              <span class="skill-tag"><i class="devicon-mysql-plain colored"></i>MySQL</span>
+              <span class="skill-tag"><i class="devicon-supabase-plain colored"></i>Supabase</span>
+              <span class="skill-tag"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+            </div>
+          </div>
+
+          <div data-bento class="card flex flex-col justify-between p-8 opacity-0">
+            <div>
+              <i class="ph-bold ph-hard-drives text-3xl text-[var(--color-accent)]"></i>
+              <h3 class="font-display mt-4 text-2xl font-semibold" data-i18n-id="Infrastruktur & DevOps">Infrastructure &amp; DevOps</h3>
+              <p class="mt-2 text-sm text-[var(--color-muted)]" data-i18n-id="Konfigurasi, deployment, dan menjaga sistem tetap hidup di server produksi.">Configuring, deploying, and keeping systems alive on production servers.</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="skill-tag"><i class="devicon-ubuntu-plain colored"></i>VPS / Linux (Ubuntu)</span>
+              <span class="skill-tag"><img src="https://cdn.simpleicons.org/pterodactyl/10539F" alt="" style="width: 1em; height: 1em" />Pterodactyl Panel</span>
+              <span class="skill-tag"><i class="devicon-nginx-original colored"></i>Nginx</span>
+              <span class="skill-tag"><i class="ph-bold ph-shield-check text-[var(--color-accent)]"></i>Webhook &amp; HMAC Security</span>
+              <span class="skill-tag"><i class="ph-bold ph-gear-six text-[var(--color-accent)]"></i>Process Management</span>
+            </div>
+          </div>
+
+          <div data-bento class="card flex flex-col justify-between p-8 opacity-0">
+            <div>
+              <i class="ph-bold ph-robot text-3xl text-[var(--color-accent)]"></i>
+              <h3 class="font-display mt-4 text-2xl font-semibold" data-i18n-id="Bot & Integrasi AI">Bot &amp; AI Integration</h3>
+              <p class="mt-2 text-sm text-[var(--color-muted)]" data-i18n-id="Membangun bot toko digital yang otomatis, aman, dan terintegrasi dengan payment gateway.">Building automated, secure digital-store bots wired up to payment gateways.</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="skill-tag"><i class="ph-bold ph-whatsapp-logo" style="color: #25d366"></i>Baileys (WA API)</span>
+              <span class="skill-tag"><i class="ph-bold ph-telegram-logo" style="color: #229ed9"></i>Telegraf (Telegram)</span>
+              <span class="skill-tag"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" style="width: 1em; height: 1em" />Gemini API</span>
+              <span class="skill-tag"><i class="ph-bold ph-qr-code text-[var(--color-accent)]"></i>Payment Gateway (QRIS)</span>
+            </div>
+          </div>
+
+          <div data-bento class="card flex flex-col justify-between p-8 opacity-0">
+            <div>
+              <i class="ph-bold ph-users-three text-3xl text-[var(--color-accent-2)]"></i>
+              <h3 class="font-display mt-4 text-2xl font-semibold" data-i18n-id="Soft Skills">Soft Skills</h3>
+              <p class="mt-2 text-sm text-[var(--color-muted)]" data-i18n-id="Dibentuk dari pengalaman kerja di lingkungan manufaktur yang menuntut presisi & kerja tim.">Shaped by hands-on experience in manufacturing environments that demand precision &amp; teamwork.</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="skill-tag"><i class="ph-bold ph-target text-[var(--color-accent-2)]"></i><span data-i18n-id="Disiplin">Discipline</span></span>
+              <span class="skill-tag"><i class="ph-bold ph-users-three text-[var(--color-accent-2)]"></i><span data-i18n-id="Kerja Tim">Teamwork</span></span>
+              <span class="skill-tag"><i class="ph-bold ph-chats-circle text-[var(--color-accent-2)]"></i><span data-i18n-id="Komunikasi">Communication</span></span>
+              <span class="skill-tag"><i class="ph-bold ph-arrows-clockwise text-[var(--color-accent-2)]"></i><span data-i18n-id="Adaptif">Adaptability</span></span>
+              <span class="skill-tag"><i class="ph-bold ph-puzzle-piece text-[var(--color-accent-2)]"></i><span data-i18n-id="Problem Solving">Problem Solving</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech stack marquee -->
+        <div data-reveal class="mt-20 opacity-0">
+          <div class="mb-8 flex items-center gap-3">
+            <i class="ph-bold ph-cpu text-2xl text-[var(--color-accent-2)]"></i>
+            <h3 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-i18n-id="Tech Stack & Tools yang Saya Pakai">Tech Stack &amp; Tools I Use</h3>
+          </div>
+
+          <p class="marquee-label mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[var(--color-text)]/80" data-i18n-id="Core Stack">Core Stack</p>
+          <div data-marquee-wrap class="group relative">
+            <button type="button" data-marquee-prev aria-label="Scroll tech stack left" class="marquee-arrow left-0 opacity-0 group-hover:opacity-100"><i class="ph-bold ph-caret-left"></i></button>
+            <button type="button" data-marquee-next aria-label="Scroll tech stack right" class="marquee-arrow right-0 opacity-0 group-hover:opacity-100"><i class="ph-bold ph-caret-right"></i></button>
+
+            <div class="marquee-row">
+              <div class="marquee-track" data-marquee-track>
+                <span class="tech-chip"><i class="devicon-javascript-plain colored tech-chip-icon"></i><span class="tech-chip-label">JavaScript</span></span>
+                <span class="tech-chip"><i class="devicon-nodejs-plain colored tech-chip-icon"></i><span class="tech-chip-label">Node.js</span></span>
+                <span class="tech-chip"><i class="devicon-express-original colored tech-chip-icon" style="filter: invert(1) brightness(1.8)"></i><span class="tech-chip-label">Express</span></span>
+                <span class="tech-chip"><i class="devicon-php-plain colored tech-chip-icon"></i><span class="tech-chip-label">PHP</span></span>
+                <span class="tech-chip"><i class="devicon-mysql-plain colored tech-chip-icon"></i><span class="tech-chip-label">MySQL</span></span>
+                <span class="tech-chip"><i class="devicon-supabase-plain colored tech-chip-icon"></i><span class="tech-chip-label">Supabase</span></span>
+                <span class="tech-chip"><i class="devicon-postgresql-plain colored tech-chip-icon"></i><span class="tech-chip-label">PostgreSQL</span></span>
+                <span class="tech-chip"><i class="devicon-html5-plain colored tech-chip-icon"></i><span class="tech-chip-label">HTML5</span></span>
+                <span class="tech-chip"><i class="devicon-css3-plain colored tech-chip-icon"></i><span class="tech-chip-label">CSS3</span></span>
+                <span class="tech-chip"><i class="devicon-tailwindcss-plain colored tech-chip-icon"></i><span class="tech-chip-label">Tailwind CSS</span></span>
+                <!-- duplicate for seamless loop -->
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-javascript-plain colored tech-chip-icon"></i><span class="tech-chip-label">JavaScript</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-nodejs-plain colored tech-chip-icon"></i><span class="tech-chip-label">Node.js</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-express-original colored tech-chip-icon" style="filter: invert(1) brightness(1.8)"></i><span class="tech-chip-label">Express</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-php-plain colored tech-chip-icon"></i><span class="tech-chip-label">PHP</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-mysql-plain colored tech-chip-icon"></i><span class="tech-chip-label">MySQL</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-supabase-plain colored tech-chip-icon"></i><span class="tech-chip-label">Supabase</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-postgresql-plain colored tech-chip-icon"></i><span class="tech-chip-label">PostgreSQL</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-html5-plain colored tech-chip-icon"></i><span class="tech-chip-label">HTML5</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-css3-plain colored tech-chip-icon"></i><span class="tech-chip-label">CSS3</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-tailwindcss-plain colored tech-chip-icon"></i><span class="tech-chip-label">Tailwind CSS</span></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="marquee-label mb-4 mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-[var(--color-text)]/80" data-i18n-id="Tools & Infrastruktur">Tools &amp; Infrastructure</p>
+          <div data-marquee-wrap class="group relative">
+            <button type="button" data-marquee-prev aria-label="Scroll tech stack left" class="marquee-arrow left-0 opacity-0 group-hover:opacity-100"><i class="ph-bold ph-caret-left"></i></button>
+            <button type="button" data-marquee-next aria-label="Scroll tech stack right" class="marquee-arrow right-0 opacity-0 group-hover:opacity-100"><i class="ph-bold ph-caret-right"></i></button>
+
+            <div class="marquee-row">
+              <div class="marquee-track marquee-track-reverse" data-marquee-track>
+                <span class="tech-chip"><i class="devicon-bootstrap-plain colored tech-chip-icon"></i><span class="tech-chip-label">Bootstrap</span></span>
+                <span class="tech-chip"><i class="ph-bold ph-lightning tech-chip-icon" style="color: #88ce02"></i><span class="tech-chip-label">GSAP</span></span>
+                <span class="tech-chip"><i class="devicon-git-plain colored tech-chip-icon"></i><span class="tech-chip-label">Git</span></span>
+                <span class="tech-chip"><i class="ph-bold ph-whatsapp-logo tech-chip-icon" style="color: #25d366"></i><span class="tech-chip-label">Baileys</span></span>
+                <span class="tech-chip"><i class="ph-bold ph-telegram-logo tech-chip-icon" style="color: #229ed9"></i><span class="tech-chip-label">Telegraf</span></span>
+                <span class="tech-chip"><i class="devicon-ubuntu-plain colored tech-chip-icon"></i><span class="tech-chip-label">Linux / Ubuntu</span></span>
+                <span class="tech-chip"><i class="devicon-nginx-original colored tech-chip-icon"></i><span class="tech-chip-label">Nginx</span></span>
+                <span class="tech-chip"><img src="https://cdn.simpleicons.org/pterodactyl/10539F" alt="" class="tech-chip-icon" style="width: 1em; height: 1em" /><span class="tech-chip-label">Pterodactyl</span></span>
+                <span class="tech-chip"><i class="devicon-vercel-original colored tech-chip-icon" style="filter: invert(1) brightness(1.8)"></i><span class="tech-chip-label">Vercel</span></span>
+                <span class="tech-chip"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" class="tech-chip-icon" style="width: 1em; height: 1em" /><span class="tech-chip-label">Gemini API</span></span>
+                <!-- duplicate for seamless loop -->
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-bootstrap-plain colored tech-chip-icon"></i><span class="tech-chip-label">Bootstrap</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="ph-bold ph-lightning tech-chip-icon" style="color: #88ce02"></i><span class="tech-chip-label">GSAP</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-git-plain colored tech-chip-icon"></i><span class="tech-chip-label">Git</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="ph-bold ph-whatsapp-logo tech-chip-icon" style="color: #25d366"></i><span class="tech-chip-label">Baileys</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="ph-bold ph-telegram-logo tech-chip-icon" style="color: #229ed9"></i><span class="tech-chip-label">Telegraf</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-ubuntu-plain colored tech-chip-icon"></i><span class="tech-chip-label">Linux / Ubuntu</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-nginx-original colored tech-chip-icon"></i><span class="tech-chip-label">Nginx</span></span>
+                <span class="tech-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/pterodactyl/10539F" alt="" class="tech-chip-icon" style="width: 1em; height: 1em" /><span class="tech-chip-label">Pterodactyl</span></span>
+                <span class="tech-chip" aria-hidden="true"><i class="devicon-vercel-original colored tech-chip-icon" style="filter: invert(1) brightness(1.8)"></i><span class="tech-chip-label">Vercel</span></span>
+                <span class="tech-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" class="tech-chip-icon" style="width: 1em; height: 1em" /><span class="tech-chip-label">Gemini API</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section id="projects" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-28">
+        <div data-reveal class="mb-16 max-w-2xl opacity-0">
+          <p class="kicker"><i class="ph-bold ph-rocket-launch"></i> <span data-i18n-id="Proyek Unggulan">Featured Projects</span></p>
+          <h2 class="font-display text-5xl font-semibold tracking-tight sm:text-6xl" data-i18n-id="Sistem yang saya bangun & jaga tetap hidup.">Systems I build &amp; keep alive.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <!-- RNFBOT -->
+          <article data-project class="project-card card group relative flex flex-col overflow-hidden opacity-0">
+            <div class="project-media relative aspect-[2.4/1] shrink-0 overflow-hidden border-b border-[var(--color-line)]">
+              <img src="assets/image/rnfbotsaas.webp" alt="RNFBOT SaaS control panel dashboard screenshot" class="media-pan block w-full" loading="lazy" width="1898" height="845" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-8">
+              <div>
+                <span class="chip !border-[var(--color-accent)]/40 !text-[var(--color-accent)]" data-i18n-id="SaaS Unggulan">Flagship SaaS</span>
+                <h3 class="font-display mt-4 text-xl font-semibold">RNFBOT: SaaS Bot Rental Platform</h3>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]" data-i18n-id="Layanan sewa bot otomasi toko digital untuk WhatsApp & Telegram dengan integrasi payment gateway dan sistem sewa otomatis, bot nonaktif saat masa sewa habis dan diperpanjang otomatis saat pembayaran masuk. Dilengkapi landing page, dokumentasi, dan chatbot AI (Gemini) untuk menjawab pertanyaan calon pelanggan.">
+                  A rental service for digital-store automation bots on WhatsApp &amp; Telegram with payment gateway integration and an automated rental system, bots deactivate when the subscription expires and renew automatically once payment is received. Complete with a landing page, documentation, and an AI chatbot (Gemini) that answers prospective customers' questions.
+                </p>
+              </div>
+              <div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="tag"><i class="devicon-tailwindcss-plain colored"></i>Tailwind CSS</span>
+                  <span class="tag"><i class="devicon-javascript-plain colored"></i>Vanilla JS</span>
+                  <span class="tag"><i class="devicon-vercel-original colored" style="filter: invert(1) brightness(1.8)"></i>Vercel Serverless</span>
+                  <span class="tag"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" style="width: 1em; height: 1em" />Gemini API</span>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span class="flex items-center gap-2 text-xs font-medium text-[var(--color-muted)]"> <i class="ph-bold ph-lock-simple"></i> <span data-i18n-id="Sistem Privat & Eksklusif">Private &amp; Proprietary System</span> </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors duration-300 group-hover:text-[var(--color-accent-2)]">
+                    <span data-i18n-id="Lihat Demo & Dokumentasi">Visit Live Demo &amp; Docs</span> <i class="ph-bold ph-arrow-up-right"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <a href="https://rnfbot.my.id" target="_blank" rel="noopener" class="absolute inset-0 z-10" aria-label="RNFBOT: SaaS Bot Rental Platform, visit live demo and docs (opens in a new tab)"></a>
+          </article>
+
+          <!-- Nexus Cube -->
+          <article data-project class="project-card card group relative flex flex-col overflow-hidden opacity-0">
+            <div class="project-media relative aspect-[2.4/1] shrink-0 overflow-hidden border-b border-[var(--color-line)]">
+              <img src="assets/image/nexus.webp" alt="Nexus Cube Content Studio dashboard screenshot" class="media-pan block w-full" loading="lazy" width="1910" height="844" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-8">
+              <div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="chip !border-[var(--color-accent-2)]/40 !text-[var(--color-accent-2)]" data-i18n-id="Proyek AI">AI Project</span>
+                  <a
+                    href="https://github.com/rifkynf1/nexus-cube-content-studio"
+                    target="_blank"
+                    rel="noopener"
+                    class="relative z-20 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-muted)] transition-colors duration-300 hover:text-[var(--color-text)]"
+                    aria-label="View Nexus Cube source on GitHub (opens in a new tab)">
+                    <i class="ph-bold ph-github-logo text-base"></i> GitHub
+                  </a>
+                </div>
+                <h3 class="font-display mt-4 text-xl font-semibold">Nexus Cube: AI Content Studio &amp; Brand Voice Assistant</h3>
+                <p
+                  class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]"
+                  data-i18n-id="AI Content Studio internal untuk Nexus Cube, penyelenggara turnamen esports: menghasilkan konten WhatsApp, Discord/Telegram, X, dan Instagram yang konsisten dengan brand voice dari satu brief, lengkap dengan analisis sentimen komentar audiens untuk mendeteksi lonjakan sentimen negatif.">
+                  Internal AI content studio for Nexus Cube, an esports tournament organizer: generates on-brand WhatsApp, Discord/Telegram, X, and Instagram content from a single brief, plus sentiment analysis on audience comments to flag negative-sentiment spikes.
+                </p>
+              </div>
+              <div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="tag"><i class="devicon-tailwindcss-plain colored"></i>Tailwind CSS</span>
+                  <span class="tag"><i class="devicon-javascript-plain colored"></i>Vanilla JS</span>
+                  <span class="tag"><i class="devicon-vercel-original colored" style="filter: invert(1) brightness(1.8)"></i>Vercel Serverless</span>
+                  <span class="tag"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" style="width: 1em; height: 1em" />Gemini API</span>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span class="flex items-center gap-2 text-xs font-medium text-[var(--color-muted)]"> <i class="ph-bold ph-globe-simple"></i> <span data-i18n-id="Proyek Publik">Public Project</span> </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors duration-300 group-hover:text-[var(--color-accent-2)]"> <span data-i18n-id="Lihat Demo Langsung">View Live Demo</span> <i class="ph-bold ph-arrow-up-right"></i> </span>
+                </div>
+              </div>
+            </div>
+            <a href="https://nexus-cube-content-studio.vercel.app/" target="_blank" rel="noopener" class="absolute inset-0 z-10" aria-label="Nexus Cube: AI Content Studio, view live demo (opens in a new tab)"></a>
+          </article>
+
+          <!-- RNF Bot WhatsApp -->
+          <article data-project class="project-card card group relative flex flex-col overflow-hidden opacity-0">
+            <div class="project-media relative h-52 shrink-0 overflow-hidden border-b border-[var(--color-line)]">
+              <div class="project-media-inner absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--color-accent-2)]/20 via-[var(--color-surface-2)] to-transparent p-6">
+                <img src="assets/image/rnfbot.webp" alt="RNFBOT logo" class="shot max-w-[170px] !w-auto rounded-2xl bg-white/95 p-4" loading="lazy" width="170" height="170" style="max-height: 150px" />
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-8">
+              <div>
+                <h3 class="font-display text-xl font-semibold">RNF Bot: WhatsApp Store &amp; Group Bot</h3>
+                <p
+                  class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]"
+                  data-i18n-id="Bot WhatsApp untuk toko/jasa digital: order via chat, manajemen produk & admin, moderasi grup (anti-link, auto-kick), dan laporan penjualan PDF otomatis, dibangun di atas Baileys v7 untuk kestabilan tinggi.">
+                  A WhatsApp bot for digital stores/services: chat-based ordering, product &amp; admin management, group moderation (anti-link, auto-kick), and automated PDF sales reports, built on Baileys v7 for high stability.
+                </p>
+              </div>
+              <div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="tag"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+                  <span class="tag"><i class="ph-bold ph-whatsapp-logo" style="color: #25d366"></i>Baileys v7</span>
+                  <span class="tag"><i class="devicon-supabase-plain colored"></i>Supabase</span>
+                  <span class="tag"><i class="devicon-express-original colored" style="filter: invert(1) brightness(1.8)"></i>Express</span>
+                  <span class="tag"><i class="ph-bold ph-qr-code text-[var(--color-accent)]"></i>Payment Gateway (QRIS)</span>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span class="flex items-center gap-2 text-xs font-medium text-[var(--color-muted)]"> <i class="ph-bold ph-lock-simple"></i> <span data-i18n-id="Sistem Privat">Private System</span> </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors duration-300 group-hover:text-[var(--color-accent-2)]">
+                    <span data-i18n-id="Lihat Demo & Dokumentasi">Visit Live Demo &amp; Docs</span> <i class="ph-bold ph-arrow-up-right"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <a href="https://rnfbot.my.id" target="_blank" rel="noopener" class="absolute inset-0 z-10" aria-label="RNF Bot: WhatsApp Store & Group Bot, visit live demo and docs (opens in a new tab)"></a>
+          </article>
+
+          <!-- RNF Bot Telegram -->
+          <article data-project class="project-card card group relative flex flex-col overflow-hidden opacity-0">
+            <div class="project-media relative h-52 shrink-0 overflow-hidden border-b border-[var(--color-line)]">
+              <div class="project-media-inner absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--color-accent)]/20 via-[var(--color-surface-2)] to-transparent p-6">
+                <img src="assets/image/rnfbot.webp" alt="RNFBOT logo" class="shot max-w-[170px] !w-auto rounded-2xl bg-white/95 p-4" loading="lazy" width="170" height="170" style="max-height: 150px" />
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-8">
+              <div>
+                <h3 class="font-display text-xl font-semibold">RNF Bot: Telegram Digital Store</h3>
+                <p
+                  class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]"
+                  data-i18n-id="Bot toko digital Telegram yang 100% event-driven (hemat kuota database), dengan reservasi inventaris anti race-condition, keamanan webhook berlapis, sistem saldo/topup, dan antarmuka bot dwibahasa (ID/EN).">
+                  A 100% event-driven Telegram digital-store bot (database-quota friendly), with race-condition-safe inventory reservation, multi-layer webhook security, a balance/top-up system, and a bilingual (ID/EN) bot interface.
+                </p>
+              </div>
+              <div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="tag"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+                  <span class="tag"><i class="ph-bold ph-telegram-logo" style="color: #229ed9"></i>Telegraf</span>
+                  <span class="tag"><i class="devicon-supabase-plain colored"></i>Supabase</span>
+                  <span class="tag"><i class="ph-bold ph-qr-code text-[var(--color-accent)]"></i>Payment Gateway (QRIS)</span>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span class="flex items-center gap-2 text-xs font-medium text-[var(--color-muted)]"> <i class="ph-bold ph-lock-simple"></i> <span data-i18n-id="Sistem Privat">Private System</span> </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors duration-300 group-hover:text-[var(--color-accent-2)]">
+                    <span data-i18n-id="Lihat Demo & Dokumentasi">Visit Live Demo &amp; Docs</span> <i class="ph-bold ph-arrow-up-right"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <a href="https://rnfbot.my.id" target="_blank" rel="noopener" class="absolute inset-0 z-10" aria-label="RNF Bot: Telegram Digital Store, visit live demo and docs (opens in a new tab)"></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT / FOOTER ============ -->
+      <footer id="contact" class="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-28">
+        <div data-reveal class="opacity-0">
+          <h2 class="font-display text-[14vw] leading-[0.9] font-semibold tracking-tight sm:text-[9vw] lg:text-[6vw]">
+            Let's build<br />
+            something <span class="accent-text">reliable.</span>
+          </h2>
+
+          <p class="mt-8 max-w-xl text-[var(--color-muted)]" data-i18n-id="Saat ini saya terbuka untuk peluang magang, kolaborasi proyek freelance (web/backend), maupun diskusi teknis seputar infrastruktur SaaS dan server. Mari terhubung dan diskusikan bagaimana kita bisa berkolaborasi!">
+            I'm currently open to internship opportunities, freelance project collaborations (web/backend), or technical discussions about SaaS infrastructure and servers. Let's connect and talk about how we could work together!
+          </p>
+
+          <div class="card mt-10 flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <a href="mailto:rifky.nurfaishal1@gmail.com" class="btn-primary" data-magnetic> <i class="ph-bold ph-envelope-simple"></i> rifky.nurfaishal1@gmail.com </a>
+
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/rifkynf1" target="_blank" rel="noopener" aria-label="GitHub" class="social-btn social-btn-github" data-magnetic>
+                <i class="ph-bold ph-github-logo"></i>
+              </a>
+              <a href="https://linkedin.com/in/rifkynurfaishal/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn social-btn-linkedin" data-magnetic>
+                <i class="ph-bold ph-linkedin-logo"></i>
+              </a>
+              <a href="https://instagram.com/rifkynf/" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn social-btn-instagram" data-magnetic>
+                <i class="ph-bold ph-instagram-logo"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-24 flex justify-center border-t border-white/10 pt-8">
+          <p class="text-xs text-[var(--color-muted)]">Made with 💖 by Rifky Nurfaishal</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- i18n: auto EN→ID by visitor region, runs before GSAP paints anything in -->
+    <script src="js/i18n.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
